@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result - Credit Card Approval</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Application Result</h1>
+            <p class="subtitle">AI-powered eligibility assessment</p>
+        </header>
+
+        <section class="result-card {% if prediction == 0 %}approved{% else %}rejected{% endif %}">
+            <div class="result-icon">
+                {% if prediction == 0 %}
+                &#10004;
+                {% else %}
+                &#10008;
+                {% endif %}
+            </div>
+            <h2>
+                {% if prediction == 0 %}
+                Eligible for Approval
+                {% else %}
+                High Risk / Ineligible
+                {% endif %}
+            </h2>
+            <p class="result-message">
+                {% if prediction == 0 %}
+                Based on our model, this applicant's profile aligns with approved credit accounts. They demonstrate a strong financial standing.
+                {% else %}
+                Based on our model, this applicant exhibits high-risk factors (e.g. low income or past-due history) and is likely to be rejected.
+                {% endif %}
+            </p>
+            <div class="probability">
+                <p>Approval Probability: <strong>{{ probability }}%</strong></p>
+                <div class="bar">
+                    <div class="fill" style="width: {{ probability }}%;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="applicant-summary">
+            <h3>Applicant Financial Summary</h3>
+            <table>
+                <tr><td>Income Type</td><td>{{ details.NAME_INCOME_TYPE }}</td></tr>
+                <tr><td>Education</td><td>{{ details.NAME_EDUCATION_TYPE }}</td></tr>
+                <tr><td>Family Status</td><td>{{ details.NAME_FAMILY_STATUS }}</td></tr>
+                <tr><td>Employment Duration</td><td>{{ details.EMPLOYMENT_DURATION_YEARS }} years</td></tr>
+                <tr><td>Annual Income</td><td>${{ "{:,.0f}".format(details.AMT_INCOME_TOTAL) }}</td></tr>
+            </table>
+        </section>
+
+        <div class="form-actions">
+            <a href="{{ url_for('predict_form') }}" class="btn btn-primary">Check Another</a>
+            <a href="{{ url_for('home') }}" class="btn btn-secondary">Home</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Form - Credit Card Approval</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Credit Card Application</h1>
+            <p class="subtitle">Enter financial and demographic details for instant eligibility check</p>
+        </header>
+
+        <form action="{{ url_for('predict') }}" method="post" class="prediction-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="CODE_GENDER">Gender</label>
+                    <select name="CODE_GENDER" required>
+                        <option value="M">Male</option>
+                        <option value="F">Female</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="FLAG_OWN_CAR">Owns Car</label>
+                    <select name="FLAG_OWN_CAR" required>
+                        <option value="Y">Yes</option>
+                        <option value="N">No</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="FLAG_OWN_REALTY">Owns Property</label>
+                    <select name="FLAG_OWN_REALTY" required>
+                        <option value="Y">Yes</option>
+                        <option value="N">No</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="CNT_CHILDREN">Number of Children</label>
+                    <input type="number" name="CNT_CHILDREN" min="0" max="20" value="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="AMT_INCOME_TOTAL">Annual Income ($)</label>
+                    <input type="number" name="AMT_INCOME_TOTAL" min="0" step="1000" placeholder="e.g. 120000" required>
+                </div>
+                <div class="form-group">
+                    <label for="CNT_FAM_MEMBERS">Family Members</label>
+                    <input type="number" name="CNT_FAM_MEMBERS" min="1" max="20" value="1" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="NAME_INCOME_TYPE">Income Type</label>
+                    <select name="NAME_INCOME_TYPE" required>
+                        <option value="Working">Working</option>
+                        <option value="Commercial associate">Commercial Associate</option>
+                        <option value="Pensioner">Pensioner</option>
+                        <option value="State servant">State Servant</option>
+                        <option value="Student">Student</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="NAME_EDUCATION_TYPE">Education Level</label>
+                    <select name="NAME_EDUCATION_TYPE" required>
+                        <option value="Higher education">Higher Education</option>
+                        <option value="Secondary / secondary special">Secondary / Secondary Special</option>
+                        <option value="Incomplete higher">Incomplete Higher</option>
+                        <option value="Lower secondary">Lower Secondary</option>
+                        <option value="Academic degree">Academic Degree</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="NAME_FAMILY_STATUS">Family Status</label>
+                    <select name="NAME_FAMILY_STATUS" required>
+                        <option value="Married">Married</option>
+                        <option value="Single / not married">Single / Not Married</option>
+                        <option value="Civil marriage">Civil Marriage</option>
+                        <option value="Separated">Separated</option>
+                        <option value="Widow">Widow</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="NAME_HOUSING_TYPE">Housing Type</label>
+                    <select name="NAME_HOUSING_TYPE" required>
+                        <option value="House / apartment">House / Apartment</option>
+                        <option value="With parents">With Parents</option>
+                        <option value="Municipal apartment">Municipal Apartment</option>
+                        <option value="Rented apartment">Rented Apartment</option>
+                        <option value="Co-op apartment">Co-op Apartment</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="OCCUPATION_TYPE">Occupation</label>
+                    <select name="OCCUPATION_TYPE" required>
+                        <option value="Managers">Managers</option>
+                        <option value="Core staff">Core Staff</option>
+                        <option value="High skill tech staff">High Skill Tech Staff</option>
+                        <option value="Sales staff">Sales Staff</option>
+                        <option value="Medicine staff">Medicine Staff</option>
+                        <option value="Drivers">Drivers</option>
+                        <option value="Laborers">Laborers</option>
+                        <option value="Security staff">Security Staff</option>
+                        <option value="Cooking staff">Cooking Staff</option>
+                        <option value="Cleaning staff">Cleaning Staff</option>
+                        <option value="Private service staff">Private Service Staff</option>
+                        <option value="Low-skill laborers">Low-Skill Laborers</option>
+                        <option value="Waiters/barmen staff">Waiters/Barmen Staff</option>
+                        <option value="Secretaries">Secretaries</option>
+                        <option value="Realty agents">Realty Agents</option>
+                        <option value="IT staff">IT Staff</option>
+                        <option value="HR staff">HR Staff</option>
+                        <option value="Unknown">Unknown</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="DAYS_EMPLOYED">Employment Duration (years)</label>
+                    <input type="number" name="DAYS_EMPLOYED" min="0" max="60" value="5" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="DAYS_BIRTH">Age (years)</label>
+                    <input type="number" name="DAYS_BIRTH" min="18" max="100" value="30" required>
+                </div>
+                <div class="form-group">
+                    <label for="CREDIT_HISTORY_LENGTH">Credit History (months)</label>
+                    <input type="number" name="CREDIT_HISTORY_LENGTH" min="0" max="120" value="12" required>
+                </div>
+                <div class="form-group">
+                    <label for="PAST_DUE_COUNT">Past Due Count</label>
+                    <input type="number" name="PAST_DUE_COUNT" min="0" max="50" value="0" required>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Predict Eligibility</button>
+                <a href="{{ url_for('home') }}" class="btn btn-secondary">Back to Home</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
